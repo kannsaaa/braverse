@@ -8,9 +8,20 @@ export type AppId =
   | "terminal"
   | "contact"
   | "trash"
-  | "settings";
+  | "settings"
+  | "about-os"
+  | "universe"
+  | "desk"
+  | "journey";
 
-export type WallpaperId = "obsidian-violet" | "midnight-aurora" | "carbon-grid" | "deep-amethyst";
+export type StarId =
+  | "star-desktop"
+  | "star-universe"
+  | "star-desk"
+  | "star-terminal"
+  | "star-trash";
+
+export type WallpaperId = "lavender-meadow" | "peach-cloudscape" | "starry-wisteria" | "blush-garden";
 
 export interface WindowBounds {
   x: number;
@@ -53,7 +64,7 @@ export interface ProjectItem {
   status: "Live" | "In Development" | "Local Project";
   liveUrl?: string;
   githubUrl?: string;
-  previewKind: "chatora" | "breaking-bias" | "devora" | "mcp";
+  previewKind: "chatora" | "breaking-bias" | "devora" | "mcp" | "swasthyasetu";
   highlights: string[];
   year?: string;
 }
@@ -79,13 +90,15 @@ export interface SkillCategory {
   }[];
 }
 
+export type CertificationCategory = "Programming" | "Development" | "Automation" | "AI";
+
 export interface CertificationItem {
   id: string;
   title: string;
-  issuer: string;
-  credentialUrl: string | null;
-  status: string;
-  description: string;
+  issuer?: string;
+  platform?: string;
+  type?: string;
+  category: CertificationCategory;
 }
 
 export interface WallpaperOption {

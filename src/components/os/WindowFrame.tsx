@@ -111,10 +111,10 @@ export function WindowFrame({
 
   const style = isMaximized
     ? {
-        left: 8,
-        top: 36,
-        right: 8,
-        bottom: 84,
+        left: 10,
+        top: 42,
+        right: 10,
+        bottom: 92,
         zIndex,
       }
     : {
@@ -131,31 +131,31 @@ export function WindowFrame({
       aria-label={title}
       style={style}
       onPointerDown={() => onFocus(id)}
-      initial={{ opacity: 0, scale: 0.94, y: 14 }}
+      initial={{ opacity: 0, scale: 0.92, y: 18 }}
       animate={
         isMinimized
-          ? { opacity: 0, scale: 0.82, y: 180, pointerEvents: "none" as const }
+          ? { opacity: 0, scale: 0.78, y: 200, pointerEvents: "none" as const }
           : { opacity: 1, scale: 1, y: 0, pointerEvents: "auto" as const }
       }
-      exit={{ opacity: 0, scale: 0.94, y: 12 }}
-      transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-      className={`fixed flex flex-col overflow-hidden rounded-2xl border backdrop-blur-2xl transition-shadow ${
+      exit={{ opacity: 0, scale: 0.92, y: 14 }}
+      transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+      className={`fixed flex flex-col overflow-hidden rounded-[22px] border backdrop-blur-2xl transition-shadow ${
         isActive
-          ? "border-violet-400/35 bg-[#111018]/90 shadow-[0_32px_80px_-20px_rgba(0,0,0,0.85),0_0_0_1px_rgba(167,139,250,0.12)]"
-          : "border-white/12 bg-[#101016]/82 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.75)]"
+          ? "border-white/95 bg-[#fffafd]/86 shadow-[0_28px_68px_-20px_rgba(87,54,128,0.28),0_10px_24px_-8px_rgba(139,111,217,0.16)]"
+          : "border-white/70 bg-[#fffafd]/72 shadow-[0_18px_42px_-18px_rgba(87,54,128,0.18)]"
       }`}
     >
       {/* Title Bar */}
       <div
         onPointerDown={handleTitlePointerDown}
         onDoubleClick={() => onToggleMaximize(id)}
-        className={`flex h-10 shrink-0 cursor-grab items-center justify-between border-b px-3.5 select-none active:cursor-grabbing ${
+        className={`flex h-11 shrink-0 cursor-grab items-center justify-between border-b px-4 select-none active:cursor-grabbing ${
           isActive
-            ? "border-white/10 bg-white/[0.055]"
-            : "border-white/6 bg-white/[0.025]"
+            ? "border-[#ecdef7] bg-gradient-to-r from-[#f7effd]/90 via-[#fdf1f7]/90 to-[#fff6ee]/90"
+            : "border-[#f1e7fa]/70 bg-white/45"
         }`}
       >
-        {/* macOS-style traffic lights */}
+        {/* Candy-pastel macOS window controls */}
         <div className="group flex items-center gap-2">
           <button
             type="button"
@@ -164,9 +164,9 @@ export function WindowFrame({
               onClose(id);
             }}
             aria-label={`Close ${title}`}
-            className="flex h-3 w-3 items-center justify-center rounded-full bg-[#ff5f57] transition hover:brightness-110"
+            className="flex h-3.5 w-3.5 items-center justify-center rounded-full border border-[#e386a3]/50 bg-[#f79eb9] transition hover:scale-110"
           >
-            <X className="h-2 w-2 text-black/75 opacity-0 transition group-hover:opacity-100" strokeWidth={3} />
+            <X className="h-2 w-2 text-[#5c2539] opacity-0 transition group-hover:opacity-100" strokeWidth={3} />
           </button>
           <button
             type="button"
@@ -175,9 +175,9 @@ export function WindowFrame({
               onMinimize(id);
             }}
             aria-label={`Minimize ${title}`}
-            className="flex h-3 w-3 items-center justify-center rounded-full bg-[#febc2e] transition hover:brightness-110"
+            className="flex h-3.5 w-3.5 items-center justify-center rounded-full border border-[#e2b47c]/50 bg-[#f9d09c] transition hover:scale-110"
           >
-            <Minus className="h-2 w-2 text-black/75 opacity-0 transition group-hover:opacity-100" strokeWidth={3} />
+            <Minus className="h-2 w-2 text-[#63401c] opacity-0 transition group-hover:opacity-100" strokeWidth={3} />
           </button>
           <button
             type="button"
@@ -186,37 +186,33 @@ export function WindowFrame({
               onToggleMaximize(id);
             }}
             aria-label={isMaximized ? `Restore ${title}` : `Maximize ${title}`}
-            className="flex h-3 w-3 items-center justify-center rounded-full bg-[#28c840] transition hover:brightness-110"
+            className="flex h-3.5 w-3.5 items-center justify-center rounded-full border border-[#7ec2a6]/50 bg-[#a5dfc5] transition hover:scale-110"
           >
-            <Plus className="h-2 w-2 text-black/75 opacity-0 transition group-hover:opacity-100" strokeWidth={3} />
+            <Plus className="h-2 w-2 text-[#1f5741] opacity-0 transition group-hover:opacity-100" strokeWidth={3} />
           </button>
         </div>
 
-        {/* Window title */}
-        <div className="pointer-events-none truncate px-3 text-xs font-medium text-zinc-200">
+        {/* Title */}
+        <div className="pointer-events-none truncate px-3 text-xs font-semibold tracking-tight text-[#43335c]">
           {title}
         </div>
 
-        <div className="w-12 shrink-0" />
+        <div className="w-14 shrink-0 text-right text-[10px] text-[#b49fcf]">✦</div>
       </div>
 
       {/* Content */}
       <div className="relative min-h-0 flex-1 overflow-hidden">{children}</div>
 
-      {/* Resize handle */}
+      {/* Resize corner */}
       {!isMaximized && (
         <div
           onPointerDown={handleResizePointerDown}
           aria-hidden="true"
-          className="absolute right-0 bottom-0 h-4 w-4 cursor-nwse-resize"
+          className="absolute right-0 bottom-0 h-5 w-5 cursor-nwse-resize"
           title="Drag to resize"
         >
-          <svg
-            className="h-full w-full p-1 text-white/25"
-            viewBox="0 0 12 12"
-            fill="none"
-          >
-            <path d="M10 2L2 10M10 6L6 10" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
+          <svg className="h-full w-full p-1 text-[#b59fd4]" viewBox="0 0 12 12" fill="none">
+            <path d="M10 3L3 10M10 7L7 10" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
           </svg>
         </div>
       )}

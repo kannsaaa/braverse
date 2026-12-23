@@ -14,7 +14,7 @@ export function useClock() {
 
   if (!now) {
     return {
-      dateLabel: "BrajOS",
+      dateLabel: "Braverse",
       timeLabel: "--:--",
       mobileTimeLabel: "--:--",
       fullLabel: "",

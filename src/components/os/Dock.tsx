@@ -2,10 +2,10 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Github } from "lucide-react";
 import { APP_CATALOG, OWNER_CONFIG } from "@/data/portfolio";
 import type { AppId, WindowState } from "@/types/os";
 import { AppIcon } from "./AppIcon";
+import { GitHubIcon } from "./BrandIcons";
 
 interface DockProps {
   windows: Record<AppId, WindowState>;
@@ -14,6 +14,8 @@ interface DockProps {
 }
 
 const DOCK_ORDER: AppId[] = [
+  "universe",
+  "desk",
   "about",
   "projects",
   "experience",
@@ -43,9 +45,9 @@ export function Dock({ windows, activeWindowId, onDockClick }: DockProps) {
       >
         {isHovered && (
           <motion.span
-            initial={{ opacity: 0, y: 4 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="pointer-events-none absolute -top-9 whitespace-nowrap rounded-lg border border-white/12 bg-[#161520]/95 px-2.5 py-1 text-[11px] font-medium text-white shadow-xl backdrop-blur-md"
+            initial={{ opacity: 0, y: 5, scale: 0.94 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            className="pointer-events-none absolute -top-10 whitespace-nowrap rounded-full border border-white/95 bg-[#fffafd]/92 px-3 py-1 text-[11px] font-semibold text-[#3f3056] shadow-[0_10px_24px_-8px_rgba(88,60,128,0.28)] backdrop-blur-md"
           >
             {meta.shortLabel}
           </motion.span>
@@ -54,23 +56,23 @@ export function Dock({ windows, activeWindowId, onDockClick }: DockProps) {
         <motion.button
           type="button"
           onClick={() => onDockClick(id)}
-          whileHover={{ y: -8, scale: 1.14 }}
-          whileTap={{ scale: 0.94 }}
-          transition={{ type: "spring", stiffness: 420, damping: 24 }}
+          whileHover={{ y: -11, scale: 1.18 }}
+          whileTap={{ scale: 0.92 }}
+          transition={{ type: "spring", stiffness: 420, damping: 22 }}
           aria-label={`Open ${meta.title}`}
-          className="cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 rounded-2xl"
+          className="cursor-pointer rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#b89cf7]"
         >
           <AppIcon appId={id} size="lg" />
         </motion.button>
 
         {/* Active / open dot indicator */}
         <span
-          className={`mt-1 h-1 rounded-full transition-all ${
+          className={`mt-1 h-1.5 rounded-full transition-all ${
             isActive
-              ? "w-3 bg-violet-400"
+              ? "w-4 bg-gradient-to-r from-[#a78bfa] to-[#f4a9c6]"
               : win.isOpen
-                ? "w-1 bg-white/70"
-                : "w-1 bg-transparent"
+                ? "w-1.5 bg-[#9e87c4]"
+                : "w-1.5 bg-transparent"
           }`}
         />
       </div>
@@ -81,7 +83,7 @@ export function Dock({ windows, activeWindowId, onDockClick }: DockProps) {
     <div className="pointer-events-none fixed inset-x-0 bottom-3 z-[4000] flex justify-center px-3">
       <nav
         aria-label="Application Dock"
-        className="pointer-events-auto flex items-end gap-2 rounded-2xl border border-white/14 bg-[#121119]/75 px-3 pt-2.5 pb-1.5 shadow-[0_20px_50px_-15px_rgba(0,0,0,0.85)] backdrop-blur-2xl"
+        className="pointer-events-auto flex items-end gap-1.5 rounded-[26px] border border-white/90 bg-[#fffafd]/62 px-3 pt-2.5 pb-1.5 shadow-[0_20px_50px_-14px_rgba(87,54,128,0.26),inset_0_1px_0_rgba(255,255,255,0.95)] backdrop-blur-2xl"
       >
         {DOCK_ORDER.map(renderAppButton)}
 
@@ -93,9 +95,9 @@ export function Dock({ windows, activeWindowId, onDockClick }: DockProps) {
         >
           {hovered === "github" && (
             <motion.span
-              initial={{ opacity: 0, y: 4 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="pointer-events-none absolute -top-9 whitespace-nowrap rounded-lg border border-white/12 bg-[#161520]/95 px-2.5 py-1 text-[11px] font-medium text-white shadow-xl backdrop-blur-md"
+              initial={{ opacity: 0, y: 5, scale: 0.94 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              className="pointer-events-none absolute -top-10 whitespace-nowrap rounded-full border border-white/95 bg-[#fffafd]/92 px-3 py-1 text-[11px] font-semibold text-[#3f3056] shadow-[0_10px_24px_-8px_rgba(88,60,128,0.28)] backdrop-blur-md"
             >
               GitHub ↗
             </motion.span>
@@ -104,19 +106,18 @@ export function Dock({ windows, activeWindowId, onDockClick }: DockProps) {
             href={OWNER_CONFIG.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            whileHover={{ y: -8, scale: 1.14 }}
-            whileTap={{ scale: 0.94 }}
-            transition={{ type: "spring", stiffness: 420, damping: 24 }}
+            whileHover={{ y: -11, scale: 1.18 }}
+            whileTap={{ scale: 0.92 }}
+            transition={{ type: "spring", stiffness: 420, damping: 22 }}
             aria-label="Open GitHub profile"
-            className="relative flex h-12 w-12 items-center justify-center overflow-hidden rounded-[14px] border border-white/15 bg-gradient-to-br from-zinc-700 to-zinc-950 shadow-[0_8px_22px_-6px_rgba(0,0,0,0.65)]"
+            className="flex h-[54px] w-[54px] items-center justify-center rounded-[16px] border-2 border-white bg-gradient-to-br from-[#5d4b7a] to-[#3f3157] text-[#fffaf5] shadow-[0_10px_18px_rgba(88,60,128,0.25)]"
           >
-            <div className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/20 to-transparent" />
-            <Github className="relative z-10 h-6 w-6 text-white" />
+            <GitHubIcon className="h-6 w-6" />
           </motion.a>
-          <span className="mt-1 h-1 w-1 rounded-full bg-transparent" />
+          <span className="mt-1 h-1.5 w-1.5 rounded-full bg-transparent" />
         </div>
 
-        <div className="mx-0.5 mb-2 h-8 w-px bg-white/12" />
+        <div className="mx-1 mb-3 h-9 w-px bg-[#d9c7ed]" />
 
         {DOCK_AFTER_GITHUB.map(renderAppButton)}
       </nav>

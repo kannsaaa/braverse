@@ -8,45 +8,61 @@ import {
   PROJECTS,
   SKILL_CATEGORIES,
 } from "@/data/portfolio";
-import type { AppId } from "@/types/os";
+import type { AppId, StarId } from "@/types/os";
+import { CollectibleStar } from "@/components/os/CollectibleStar";
 
 interface TerminalEntry {
   id: number;
   kind: "input" | "output" | "error";
   text: string;
+  showSecretStar?: boolean;
 }
 
 interface TerminalAppProps {
   onOpenApp: (id: AppId) => void;
+  hasStar: (id: StarId) => boolean;
+  onCollectStar: (id: StarId) => void;
 }
 
 const AVAILABLE_COMMANDS = [
   "help",
+  "whoami",
   "about",
   "projects",
+  "journey",
+  "funfact",
+  "secret",
   "skills",
   "experience",
   "github",
   "contact",
   "resume",
   "open",
-  "whoami",
+  "flowers",
   "clear",
+];
+
+const FUN_FACTS = [
+  "Braverse was redesigned from a dark dashboard into a pastel universe because software should feel joyful.",
+  "Mochi (the little cloud companion) enjoys roaming near the bottom-right corner above the dock.",
+  "There are 5 hidden stars tucked across Braverse — desktop, Universe, Desk, Terminal, and Trash.",
+  "Jaipur, where Brajraj studies CSE, is famously known as the Pink City.",
 ];
 
 const INITIAL_ENTRIES: TerminalEntry[] = [
   {
     id: 1,
     kind: "output",
-    text: `${OWNER_CONFIG.osName} ${OWNER_CONFIG.osEdition} v${OWNER_CONFIG.osVersion}\nType 'help' to see available commands.`,
+    text: `✦ ${OWNER_CONFIG.osName} ${OWNER_CONFIG.osEdition} v${OWNER_CONFIG.osVersion}\nWelcome to the dreamy retro console. Type 'help' to begin.`,
   },
 ];
 
-export function TerminalApp({ onOpenApp }: TerminalAppProps) {
+export function TerminalApp({ onOpenApp, hasStar, onCollectStar }: TerminalAppProps) {
   const [entries, setEntries] = useState<TerminalEntry[]>(INITIAL_ENTRIES);
   const [input, setInput] = useState("");
   const [history, setHistory] = useState<string[]>([]);
   const [historyIndex, setHistoryIndex] = useState<number>(-1);
+  const [factIdx, setFactIdx] = useState(0);
   const endRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -54,13 +70,16 @@ export function TerminalApp({ onOpenApp }: TerminalAppProps) {
     endRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [entries]);
 
-  const append = (kind: TerminalEntry["kind"], text: string) => {
-    setEntries((prev) => [...prev, { id: Date.now() + Math.random(), kind, text }]);
+  const append = (kind: TerminalEntry["kind"], text: string, showSecretStar = false) => {
+    setEntries((prev) => [
+      ...prev,
+      { id: Date.now() + Math.random(), kind, text, showSecretStar },
+    ]);
   };
 
   const execute = (raw: string) => {
     const trimmed = raw.trim();
-    append("input", `brajraj@brajos:~$ ${trimmed}`);
+    append("input", `brajraj@braverse:~$ ${trimmed}`);
     if (!trimmed) return;
 
     setHistory((prev) => [trimmed, ...prev.slice(0, 29)]);
@@ -76,14 +95,18 @@ export function TerminalApp({ onOpenApp }: TerminalAppProps) {
           [
             "Available commands:",
             "  help         Show this command list",
+            "  whoami       Print current OS user",
             "  about        Display short bio & education",
             "  projects     List portfolio projects",
+            "  journey      Show Brajraj's developer journey",
+            "  funfact      Share a playful Braverse fact",
+            "  secret       Unlock a hidden star surprise",
             "  skills       Show technical skill categories",
             "  experience   Display internship experience",
             "  github       Print GitHub profile URL",
             "  contact      Show contact information",
-            "  open <app>   Launch an app window (e.g. open projects)",
-            "  whoami       Print current OS user",
+            "  open <app>   Launch an app window (e.g. open universe)",
+            "  flowers      Pick a tiny ASCII bouquet",
             "  clear        Clear the terminal screen",
           ].join("\n")
         );
@@ -101,7 +124,7 @@ export function TerminalApp({ onOpenApp }: TerminalAppProps) {
           "output",
           PROJECTS.map(
             (p, idx) =>
-              `${idx + 1}. ${p.title} [${p.status}]\n   ${p.description}\n   Stack: ${p.tech.join(", ")}${
+              `${idx + 1}. ${p.title} [${p.status}]\n   ${p.description}\n   Focus: ${p.tech.join(", ")}${
                 p.liveUrl ? `\n   Live: ${p.liveUrl}` : ""
               }`
           ).join("\n\n")
@@ -137,9 +160,9 @@ export function TerminalApp({ onOpenApp }: TerminalAppProps) {
           "output",
           [
             `Location: ${OWNER_CONFIG.location}`,
-            `Email:    ${OWNER_CONFIG.email}${OWNER_CONFIG.emailIsPlaceholder ? " (placeholder)" : ""}`,
+            `Email:    ${OWNER_CONFIG.email}`,
             `GitHub:   ${OWNER_CONFIG.githubUrl}`,
-            `LinkedIn: ${OWNER_CONFIG.linkedinUrl}${OWNER_CONFIG.linkedinIsPlaceholder ? " (placeholder)" : ""}`,
+            `LinkedIn: ${OWNER_CONFIG.linkedinUrl}`,
           ].join("\n")
         );
         break;
@@ -150,7 +173,51 @@ export function TerminalApp({ onOpenApp }: TerminalAppProps) {
         break;
 
       case "whoami":
-        append("output", `${OWNER_CONFIG.name} (${OWNER_CONFIG.handle}) — BrajOS Developer Edition`);
+        append("output", `${OWNER_CONFIG.name} (${OWNER_CONFIG.handle}) — Braverse`);
+        break;
+
+      case "journey":
+        append(
+          "output",
+          [
+            "Developer Journey:",
+            "  2023         → Started B.Tech CSE at JECRC University, Jaipur (CGPA: 7.23)",
+            "  Foundations  → Learned full-stack web dev, backend APIs, databases & tools",
+            "  Learning     → 5 certifications (Google/Coursera, Udemy, Anthropic, Make)",
+            "  Building     → Chatora V2, Breaking Bias, Local MCP, Devora & SwasthyaSetu",
+            "  Jun–Aug 2026 → Full Stack Developer Intern at Zippey (Ratlam, Remote)",
+            "\nTip: run 'open journey' to view the illustrated timeline!",
+          ].join("\n")
+        );
+        break;
+
+      case "funfact": {
+        const fact = FUN_FACTS[factIdx % FUN_FACTS.length];
+        setFactIdx((prev) => prev + 1);
+        append("output", `Fun fact: ${fact}`);
+        break;
+      }
+
+      case "secret":
+        append(
+          "output",
+          hasStar("star-terminal")
+            ? "You already collected the Terminal's secret star! Check the Universe, Desk, Desktop & Trash for the others."
+            : "✦ You discovered the Terminal's secret! Click the glowing star below to collect it:",
+          !hasStar("star-terminal")
+        );
+        break;
+
+      case "flowers":
+        append(
+          "output",
+          [
+            "    ✿   ❀   ✦",
+            "   \\|/ \\|/  |",
+            "    |   |   |",
+            "   ~ ~ ~ ~ ~ ~  for visiting Braverse ♡",
+          ].join("\n")
+        );
         break;
 
       case "open": {
@@ -173,10 +240,7 @@ export function TerminalApp({ onOpenApp }: TerminalAppProps) {
         break;
 
       default:
-        append(
-          "error",
-          `Command not found: ${cmd}. Type 'help' to see available commands.`
-        );
+        append("error", `Command not found: ${cmd}. Type 'help' to see available commands.`);
     }
   };
 
@@ -214,27 +278,48 @@ export function TerminalApp({ onOpenApp }: TerminalAppProps) {
 
   return (
     <div
-      className="flex h-full flex-col bg-[#0b0b10] font-mono text-xs text-zinc-200"
+      className="flex h-full flex-col bg-[#2f2442] font-mono text-xs text-[#f6effc]"
       onClick={() => inputRef.current?.focus()}
     >
+      {/* Subtle retro CRT top strip */}
+      <div className="flex items-center justify-between border-b border-white/10 bg-[#3a2d50] px-4 py-1.5 text-[10px] text-[#d5c3ee]">
+        <span>dream-shell v2.6</span>
+        <span>✿ retro pastel mode</span>
+      </div>
+
       <div className="flex-1 space-y-2 overflow-y-auto p-4 leading-relaxed">
         {entries.map((entry) => (
-          <pre
-            key={entry.id}
-            className={`whitespace-pre-wrap break-words font-mono ${
-              entry.kind === "input"
-                ? "text-violet-300"
-                : entry.kind === "error"
-                  ? "text-rose-400"
-                  : "text-zinc-200"
-            }`}
-          >
-            {entry.text}
-          </pre>
+          <div key={entry.id} className="space-y-1">
+            <pre
+              className={`whitespace-pre-wrap break-words font-mono ${
+                entry.kind === "input"
+                  ? "text-[#f8c1d8]"
+                  : entry.kind === "error"
+                    ? "text-[#f9b1a5]"
+                    : "text-[#f4edfb]"
+              }`}
+            >
+              {entry.text}
+            </pre>
+            {entry.showSecretStar && (
+              <div className="flex items-center gap-2 pl-1">
+                <CollectibleStar
+                  id="star-terminal"
+                  collected={hasStar("star-terminal")}
+                  onCollect={onCollectStar}
+                  hint="Collect the secret Terminal star!"
+                  size={24}
+                />
+                {hasStar("star-terminal") && (
+                  <span className="text-[11px] text-[#ffe49e]">Star collected! ✦</span>
+                )}
+              </div>
+            )}
+          </div>
         ))}
 
         <form onSubmit={handleSubmit} className="flex items-center gap-2 pt-1">
-          <span className="shrink-0 text-emerald-400">brajraj@brajos:~$</span>
+          <span className="shrink-0 text-[#a5e6cb]">brajraj@braverse:~$</span>
           <input
             ref={inputRef}
             type="text"
@@ -246,15 +331,15 @@ export function TerminalApp({ onOpenApp }: TerminalAppProps) {
             autoComplete="off"
             spellCheck={false}
             aria-label="Terminal command input"
-            className="min-w-0 flex-1 bg-transparent font-mono text-xs text-white caret-violet-400 focus:outline-none"
+            className="min-w-0 flex-1 bg-transparent font-mono text-xs text-[#fffaf5] caret-[#f8c1d8] focus:outline-none"
           />
         </form>
         <div ref={endRef} />
       </div>
 
-      <div className="flex flex-wrap items-center gap-2 border-t border-white/8 bg-white/[0.02] px-4 py-2 text-[10px] text-zinc-500">
-        <span>Quick commands:</span>
-        {["help", "about", "projects", "skills", "clear"].map((cmd) => (
+      <div className="flex flex-wrap items-center gap-2 border-t border-white/10 bg-[#382b4d] px-4 py-2 text-[10px] text-[#cab7e8]">
+        <span>Try:</span>
+        {["help", "journey", "funfact", "secret", "clear"].map((cmd) => (
           <button
             key={cmd}
             type="button"
@@ -263,7 +348,7 @@ export function TerminalApp({ onOpenApp }: TerminalAppProps) {
               execute(cmd);
               inputRef.current?.focus();
             }}
-            className="rounded border border-white/10 bg-white/5 px-2 py-0.5 text-zinc-300 transition hover:border-violet-400/40 hover:text-white"
+            className="rounded-full border border-white/15 bg-white/10 px-2.5 py-0.5 text-[#fff6fb] transition hover:bg-[#f7b6cf]/30"
           >
             {cmd}
           </button>

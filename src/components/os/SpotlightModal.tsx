@@ -38,7 +38,7 @@ export function SpotlightModal({ isOpen, onClose, onLaunch }: SpotlightModalProp
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
-          className="fixed inset-0 z-[7000] flex items-start justify-center bg-black/55 px-4 pt-24 backdrop-blur-sm"
+          className="fixed inset-0 z-[7000] flex items-start justify-center bg-[#36264d]/25 px-4 pt-24 backdrop-blur-sm"
         >
           <motion.div
             initial={{ opacity: 0, scale: 0.96, y: -10 }}
@@ -46,10 +46,10 @@ export function SpotlightModal({ isOpen, onClose, onLaunch }: SpotlightModalProp
             exit={{ opacity: 0, scale: 0.96, y: -10 }}
             transition={{ duration: 0.16 }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-lg overflow-hidden rounded-2xl border border-white/15 bg-[#14131c]/95 shadow-2xl backdrop-blur-2xl"
+            className="w-full max-w-lg overflow-hidden rounded-3xl border border-white/95 bg-[#fffafd]/92 shadow-[0_28px_68px_-16px_rgba(88,60,128,0.34)] backdrop-blur-2xl"
           >
-            <div className="flex items-center gap-3 border-b border-white/10 px-4 py-3.5">
-              <Search className="h-4.5 w-4.5 text-violet-300" />
+            <div className="flex items-center gap-3 border-b border-[#efe3f8] px-4 py-3.5">
+              <Search className="h-4.5 w-4.5 text-[#8a6dd1]" />
               <input
                 type="text"
                 autoFocus
@@ -62,17 +62,17 @@ export function SpotlightModal({ isOpen, onClose, onLaunch }: SpotlightModalProp
                     onClose();
                   }
                 }}
-                placeholder="Search BrajOS apps..."
-                className="flex-1 bg-transparent text-sm text-white placeholder-zinc-500 focus:outline-none"
+                placeholder="Search Braverse apps..."
+                className="flex-1 bg-transparent text-sm text-[#2e2240] placeholder-[#9c8ab5] focus:outline-none"
               />
-              <span className="rounded bg-white/8 px-1.5 py-0.5 text-[10px] text-zinc-400">
+              <span className="rounded-full bg-[#efe7f9] px-2 py-0.5 text-[10px] font-semibold text-[#7d689d]">
                 ESC
               </span>
             </div>
 
             <div className="max-h-72 overflow-y-auto p-2">
               {filtered.length === 0 ? (
-                <p className="py-6 text-center text-xs text-zinc-500">No matching apps found.</p>
+                <p className="py-6 text-center text-xs text-[#8f7ca8]">No matching apps found.</p>
               ) : (
                 filtered.map((app) => (
                   <button
@@ -82,12 +82,12 @@ export function SpotlightModal({ isOpen, onClose, onLaunch }: SpotlightModalProp
                       onLaunch(app.id);
                       onClose();
                     }}
-                    className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition hover:bg-violet-600/35"
+                    className="flex w-full items-center gap-3 rounded-2xl px-3 py-2 text-left transition hover:bg-gradient-to-r hover:from-[#efe6fd] hover:to-[#fde7f1]"
                   >
                     <AppIcon appId={app.id} size="sm" />
                     <div className="min-w-0 flex-1">
-                      <p className="text-xs font-semibold text-white">{app.title}</p>
-                      <p className="truncate text-[11px] text-zinc-400">{app.description}</p>
+                      <p className="text-xs font-semibold text-[#2e2240]">{app.title}</p>
+                      <p className="truncate text-[11px] text-[#7c6a96]">{app.description}</p>
                     </div>
                   </button>
                 ))

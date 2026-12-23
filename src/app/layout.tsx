@@ -1,10 +1,16 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Fraunces, Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
+});
+
+const fraunces = Fraunces({
+  variable: "--font-fraunces",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
 });
 
 const geistMono = Geist_Mono({
@@ -13,11 +19,12 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "BrajOS — Developer Edition | Brajraj Singh Chundawat",
+  title: "Braverse — My Little Universe. | Brajraj Singh Chundawat",
   description:
-    "Interactive macOS-inspired developer portfolio operating system for Brajraj Singh Chundawat, Computer Science Engineering student from Jaipur, Rajasthan, India.",
+    "Braverse is Brajraj Singh Chundawat's personal digital universe — a whimsical, macOS-inspired interactive developer portfolio from Jaipur, Rajasthan, India.",
   keywords: [
-    "BrajOS",
+    "Braverse",
+    "My Little Universe",
     "Brajraj Singh Chundawat",
     "Developer Portfolio",
     "Full Stack Developer",
@@ -27,15 +34,15 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Brajraj Singh Chundawat" }],
   openGraph: {
-    title: "BrajOS — Developer Edition",
+    title: "Braverse — My Little Universe.",
     description:
-      "Explore Brajraj Singh Chundawat's projects, skills, experience, resume, and interactive terminal inside a browser-based operating system.",
+      "Step into Brajraj Singh Chundawat's personal digital universe: projects, skills, experience, resume, and retro terminal.",
     type: "website",
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#09090d",
+  themeColor: "#f3e8f6",
   width: "device-width",
   initialScale: 1,
 };
@@ -46,9 +53,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} bg-[#09090d] font-sans text-white antialiased overflow-hidden`}
+        className={`${geistSans.variable} ${fraunces.variable} ${geistMono.variable} bg-[#f5ebf7] font-sans text-[#2e2240] antialiased overflow-hidden`}
       >
         {children}
       </body>

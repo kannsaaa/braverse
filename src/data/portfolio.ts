@@ -9,12 +9,12 @@ import type {
 } from "@/types/os";
 
 /**
- * Central configuration file for BrajOS.
+ * Central configuration file for Braverse.
  * Update placeholder URLs, email, profile photo, and resume path here.
  */
 export const OWNER_CONFIG = {
-  osName: "BrajOS",
-  osEdition: "Developer Edition",
+  osName: "Braverse",
+  osEdition: "My Little Universe.",
   osVersion: "2.6.0",
   name: "Brajraj Singh Chundawat",
   shortName: "Brajraj",
@@ -24,23 +24,23 @@ export const OWNER_CONFIG = {
   timezone: "Asia/Kolkata",
   intro:
     "Hey, I'm Brajraj Singh Chundawat — a Computer Science Engineering student and aspiring software developer from India. I enjoy building web applications, experimenting with emerging technologies and turning ideas into working products.",
-  // Replace with your real profile image placed under public/images/profile.jpg
-  profilePhotoPath: "/images/profile.jpg",
+  // Replace with your real profile image placed under public/images/profile.jpeg
+  profilePhotoPath: "/images/profile.jpeg",
   // Place your PDF at public/resume/BrajrajResume.pdf
   resumePdfPath: "/resume/BrajrajResume.pdf",
   resumeFileName: "BrajrajResume.pdf",
-  // Replace these placeholders with your actual contact details
-  email: "brajraj.chundawat@example.com",
-  emailIsPlaceholder: true,
+  // Replace these with your actual contact details
+  email: "brajraj.codes@gmail.com",
+  emailIsPlaceholder: false,
   githubUrl: "https://github.com/kannsaaa",
-  linkedinUrl: "https://linkedin.com/in/your-linkedin-profile",
-  linkedinIsPlaceholder: true,
+  linkedinUrl: "https://www.linkedin.com/in/brajraj-singh-chundawat/",
+  linkedinIsPlaceholder: false,
   education: [
     {
       degree: "B.Tech Computer Science and Engineering",
       institution: "JECRC University",
       period: "2023 – 2027",
-      detail: "CGPA: 7.10",
+      detail: "CGPA: 7.23",
       location: "Jaipur, Rajasthan",
     },
   ],
@@ -71,7 +71,7 @@ export const APP_CATALOG: AppMeta[] = [
   {
     id: "projects",
     title: "Projects",
-    windowTitle: "Projects — BrajOS",
+    windowTitle: "Projects — Braverse",
     shortLabel: "Projects",
     description: "Selected web, AI, and systems builds",
     defaultSize: { width: 900, height: 600 },
@@ -137,9 +137,9 @@ export const APP_CATALOG: AppMeta[] = [
   {
     id: "terminal",
     title: "Terminal",
-    windowTitle: "brajraj@brajos: ~",
+    windowTitle: "brajraj@braverse: ~",
     shortLabel: "Terminal",
-    description: "Interactive BrajOS command line",
+    description: "Interactive Braverse command line",
     defaultSize: { width: 720, height: 460 },
     minSize: { width: 380, height: 280 },
     showOnDesktop: true,
@@ -178,15 +178,70 @@ export const APP_CATALOG: AppMeta[] = [
   {
     id: "settings",
     title: "Settings",
-    windowTitle: "System Settings — Wallpaper",
+    windowTitle: "Appearance & Wallpapers",
     shortLabel: "Settings",
-    description: "Customize wallpaper and desktop preferences",
-    defaultSize: { width: 660, height: 470 },
+    description: "Choose illustrated wallpapers and preferences",
+    defaultSize: { width: 680, height: 500 },
     minSize: { width: 380, height: 320 },
     showOnDesktop: false,
     showInDock: false,
-    accentFrom: "#5b21b6",
-    accentTo: "#7c3aed",
+    accentFrom: "#cbb6f8",
+    accentTo: "#f7c2d6",
+  },
+  {
+    id: "about-os",
+    title: "About Braverse",
+    windowTitle: "About This OS",
+    shortLabel: "This OS",
+    description: "System details & dreamy edition notes",
+    defaultSize: { width: 460, height: 420 },
+    minSize: { width: 340, height: 320 },
+    showOnDesktop: false,
+    showInDock: false,
+    accentFrom: "#d7c3fb",
+    accentTo: "#fcd6bf",
+  },
+  {
+    id: "universe",
+    title: "Universe",
+    windowTitle: "Interactive Universe — Braverse",
+    shortLabel: "Universe",
+    description: "Explore floating planets representing each app",
+    defaultSize: { width: 820, height: 560 },
+    minSize: { width: 420, height: 340 },
+    showOnDesktop: true,
+    showInDock: true,
+    showInMobileDock: false,
+    accentFrom: "#d8c3fb",
+    accentTo: "#f7bfd6",
+  },
+  {
+    id: "desk",
+    title: "Personal Desk",
+    windowTitle: "Brajraj's Desk",
+    shortLabel: "Desk",
+    description: "Interactive room with clickable objects",
+    defaultSize: { width: 840, height: 540 },
+    minSize: { width: 420, height: 340 },
+    showOnDesktop: true,
+    showInDock: true,
+    showInMobileDock: false,
+    accentFrom: "#fcdcc2",
+    accentTo: "#f7c7dc",
+  },
+  {
+    id: "journey",
+    title: "Journey",
+    windowTitle: "Developer Journey",
+    shortLabel: "Journey",
+    description: "Interactive timeline of education & building",
+    defaultSize: { width: 780, height: 540 },
+    minSize: { width: 420, height: 340 },
+    showOnDesktop: true,
+    showInDock: false,
+    showInMobileDock: false,
+    accentFrom: "#cbb6f8",
+    accentTo: "#f8d3e3",
   },
 ];
 
@@ -261,6 +316,30 @@ export const PROJECTS: ProjectItem[] = [
       "Custom MCP client-server architecture in Python",
       "Runs locally with an Ollama model",
       "Explores structured tool calling and local AI workflows",
+    ],
+  },
+  {
+    id: "swasthyasetu",
+    title: "SwasthyaSetu",
+    subtitle: "Hospital Connectivity System",
+    description:
+      "SwasthyaSetu is a healthcare connectivity and resource coordination platform designed to improve collaboration between hospitals and healthcare facilities.",
+    tech: [
+      "Healthcare Connectivity",
+      "Inventory Tracking",
+      "Shortage Forecasting",
+      "Supplier Matching",
+      "Human-in-the-Loop",
+    ],
+    status: "In Development",
+    previewKind: "swasthyasetu",
+    highlights: [
+      "Hospital connectivity and coordination across facilities",
+      "Medical inventory and stock availability tracking",
+      "Planned shortage forecasting using historical usage and current stock",
+      "Smart supplier matching based on distance, surplus quantity and storage requirements",
+      "Proposed AI-assisted healthcare resource coordination concept",
+      "Human verification and decision-making workflows",
     ],
   },
 ];
@@ -351,49 +430,61 @@ export const CERTIFICATIONS: CertificationItem[] = [
   {
     id: "google-it-automation",
     title: "Google IT Automation with Python Professional Certificate",
-    issuer: "Coursera",
-    // Replace null with your actual certificate link when ready
-    credentialUrl: null,
-    status: "Placeholder URL",
-    description:
-      "Covers Python fundamentals, automation workflows, Git, troubleshooting, and IT system fundamentals.",
+    issuer: "Google",
+    platform: "Coursera",
+    category: "Automation",
   },
   {
     id: "kotlin-udemy",
     title: "Kotlin Programming Certification",
-    issuer: "Udemy",
-    // Replace null with your actual certificate link when ready
-    credentialUrl: null,
-    status: "Placeholder URL",
-    description:
-      "Foundations of Kotlin syntax, object-oriented programming, and application development concepts.",
+    platform: "Udemy",
+    category: "Programming",
+  },
+  {
+    id: "intro-mcp-anthropic",
+    title: "Introduction to Model Context Protocol (MCP)",
+    issuer: "Anthropic",
+    type: "Certificate of Completion",
+    category: "AI",
+  },
+  {
+    id: "make-foundation",
+    title: "Make Foundation",
+    issuer: "Make",
+    category: "Automation",
+  },
+  {
+    id: "fullstack-bootcamp-udemy",
+    title: "Full Stack Web Development Bootcamp",
+    platform: "Udemy",
+    category: "Development",
   },
 ];
 
 export const WALLPAPERS: WallpaperOption[] = [
   {
-    id: "obsidian-violet",
-    name: "Obsidian Violet",
-    description: "Deep charcoal canvas with soft violet aurora layers",
-    swatch: "linear-gradient(135deg, #09090d 0%, #1e1333 50%, #5b21b6 100%)",
+    id: "lavender-meadow",
+    name: "Lavender Meadow",
+    description: "Pastel hills, drifting clouds, daisies & twinkling stars",
+    swatch: "linear-gradient(150deg, #ede2fa 0%, #f9dce9 52%, #fff3e4 100%)",
   },
   {
-    id: "midnight-aurora",
-    name: "Midnight Aurora",
-    description: "Subtle indigo and electric purple atmospheric glow",
-    swatch: "linear-gradient(135deg, #05050a 0%, #16183b 48%, #7c3aed 100%)",
+    id: "peach-cloudscape",
+    name: "Peach Cloudscape",
+    description: "Warm cream sky, pillowy clouds & soft pastel rainbow",
+    swatch: "linear-gradient(150deg, #fff6ea 0%, #fcdcc5 52%, #f9d1df 100%)",
   },
   {
-    id: "carbon-grid",
-    name: "Carbon Grid",
-    description: "Minimal architectural dark grid with violet vignette",
-    swatch: "linear-gradient(135deg, #0d0d10 0%, #18181f 60%, #4c1d95 100%)",
+    id: "starry-wisteria",
+    name: "Starry Wisteria",
+    description: "Muted twilight purple sky with hanging wisteria & moon",
+    swatch: "linear-gradient(150deg, #4b3d70 0%, #7a64a3 55%, #d6b6df 100%)",
   },
   {
-    id: "deep-amethyst",
-    name: "Deep Amethyst",
-    description: "Layered velvet purple horizons for late-night coding",
-    swatch: "linear-gradient(135deg, #0b0812 0%, #2a1447 52%, #9333ea 100%)",
+    id: "blush-garden",
+    name: "Blush Garden",
+    description: "Creamy botanical paper framed by illustrated wildflowers",
+    swatch: "linear-gradient(150deg, #fff9f2 0%, #f8e4ee 55%, #e5daf9 100%)",
   },
 ];
 
@@ -420,7 +511,7 @@ export const TRASH_ITEMS: TrashEasterEgg[] = [
     kind: "HTML Document",
     size: "12 KB",
     deletedAt: "2 weeks ago",
-    note: "Replaced by BrajOS because regular scrolling felt too ordinary.",
+    note: "Replaced by Braverse because regular scrolling felt too ordinary.",
   },
   {
     id: "hackathon-notes",

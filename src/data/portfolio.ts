@@ -23,7 +23,7 @@ export const OWNER_CONFIG = {
   location: "Jaipur, Rajasthan, India",
   timezone: "Asia/Kolkata",
   intro:
-    "Hey, I'm Brajraj Singh Chundawat — a Computer Science Engineering student and aspiring software developer from India. I enjoy building web applications, experimenting with emerging technologies and turning ideas into working products.",
+    "I'm Brajraj Singh Chundawat, a Computer Science student who loves turning ideas into reality through technology. I enjoy exploring web development, experimenting with AI, and building projects that solve real-world problems. Always curious, always learning, and always creating something new.",
   // Replace with your real profile image placed under public/images/profile.jpeg
   profilePhotoPath: "/images/profile.jpeg",
   // Place your PDF at public/resume/BrajrajResume.pdf

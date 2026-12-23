@@ -14,9 +14,9 @@ export function AboutApp({ onOpenApp }: AboutAppProps) {
   const [imgError, setImgError] = useState(false);
 
   return (
-    <div className="flex h-full flex-col gap-5 overflow-y-auto bg-gradient-to-b from-[#fffaf6]/50 via-[#fef5fa]/50 to-[#f5edfc]/50 p-5 text-[#2e2240] md:p-6">
+    <div className="flex h-full min-h-0 flex-col gap-5 overflow-y-auto overflow-x-hidden bg-gradient-to-b from-[#fffaf6]/50 via-[#fef5fa]/50 to-[#f5edfc]/50 p-4 pb-8 text-[#2e2240] sm:p-5 sm:pb-6 md:p-6">
       {/* Polaroid-inspired profile hero */}
-      <div className="relative flex flex-col gap-5 overflow-hidden rounded-3xl border border-white/95 bg-white/80 p-5 shadow-[0_14px_34px_-16px_rgba(88,60,128,0.2)] sm:flex-row sm:items-center">
+      <div className="relative flex shrink-0 flex-col gap-5 rounded-3xl border border-white/95 bg-white/80 p-5 shadow-[0_14px_34px_-16px_rgba(88,60,128,0.2)] sm:flex-row sm:items-center sm:gap-6">
         {/* Decorative soft corner sparkle */}
         <span className="pointer-events-none absolute top-4 right-5 text-sm text-[#e7a5c2]">✦</span>
 
@@ -24,15 +24,15 @@ export function AboutApp({ onOpenApp }: AboutAppProps) {
         <motion.div
           whileHover={{ rotate: 0, scale: 1.03 }}
           initial={{ rotate: -2 }}
-          className="relative w-28 shrink-0 rounded-2xl border border-[#efe4f5] bg-[#fffdf9] p-2 pb-4 shadow-[0_12px_24px_-10px_rgba(88,60,128,0.24)]"
+          className="relative mx-auto w-32 shrink-0 rounded-2xl border border-[#efe4f5] bg-[#fffdf9] p-2 pb-3.5 shadow-[0_12px_24px_-10px_rgba(88,60,128,0.24)] sm:mx-0 sm:w-32 md:w-36"
         >
-          <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-gradient-to-br from-[#e7dafc] to-[#fce1ee]">
+          <div className="relative aspect-[1001/1122] w-full overflow-hidden rounded-xl bg-gradient-to-br from-[#e7dafc] to-[#fce1ee]">
             {!imgError ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img
                 src={OWNER_CONFIG.profilePhotoPath}
                 alt={OWNER_CONFIG.name}
-                className="h-full w-full object-cover"
+                className="h-full w-full object-cover object-top"
                 onError={() => setImgError(true)}
               />
             ) : (
@@ -46,9 +46,9 @@ export function AboutApp({ onOpenApp }: AboutAppProps) {
           </p>
         </motion.div>
 
-        <div className="min-w-0 flex-1 space-y-2">
-          <div className="flex flex-wrap items-center gap-2">
-            <h2 className="font-serif text-2xl font-semibold tracking-tight text-[#2e2240]">
+        <div className="min-w-0 flex-1 space-y-2 text-center sm:text-left">
+          <div className="flex flex-wrap items-center justify-center gap-2 sm:justify-start">
+            <h2 className="font-serif text-xl font-semibold tracking-tight text-[#2e2240] sm:text-2xl">
               {OWNER_CONFIG.name}
             </h2>
             <span className="rounded-full border border-[#e3d2fb] bg-[#f3ecfe] px-2.5 py-0.5 text-[11px] font-semibold text-[#795dc4]">
@@ -56,13 +56,13 @@ export function AboutApp({ onOpenApp }: AboutAppProps) {
             </span>
           </div>
           <p className="text-sm font-medium text-[#5a4a73]">{OWNER_CONFIG.role}</p>
-          <div className="flex flex-wrap items-center gap-3 pt-0.5 text-xs text-[#7c6a96]">
+          <div className="flex flex-wrap items-center justify-center gap-2 pt-0.5 text-xs text-[#7c6a96] sm:justify-start sm:gap-3">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#fdf1f7] px-2.5 py-1">
-              <MapPin className="h-3.5 w-3.5 text-[#d97ba4]" />
+              <MapPin className="h-3.5 w-3.5 shrink-0 text-[#d97ba4]" />
               {OWNER_CONFIG.location}
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#f4eefe] px-2.5 py-1">
-              <GraduationCap className="h-3.5 w-3.5 text-[#8a6dd1]" />
+              <GraduationCap className="h-3.5 w-3.5 shrink-0 text-[#8a6dd1]" />
               JECRC University · 2023–2027
             </span>
           </div>
@@ -70,15 +70,15 @@ export function AboutApp({ onOpenApp }: AboutAppProps) {
       </div>
 
       {/* Introduction */}
-      <section className="space-y-2 rounded-3xl border border-white/95 bg-white/75 p-5 shadow-[0_10px_26px_-16px_rgba(88,60,128,0.16)]">
+      <section className="shrink-0 space-y-2 rounded-3xl border border-white/95 bg-white/75 p-5 shadow-[0_10px_26px_-16px_rgba(88,60,128,0.16)]">
         <h3 className="text-[11px] font-semibold tracking-[0.16em] text-[#8b6fd9] uppercase">
           Hello there ✦
         </h3>
-        <p className="text-sm leading-relaxed text-[#46375e]">{OWNER_CONFIG.intro}</p>
+        <p className="text-sm leading-relaxed text-[#46375e] sm:text-[15px]">{OWNER_CONFIG.intro}</p>
       </section>
 
       {/* Education Timeline */}
-      <section className="space-y-3 rounded-3xl border border-white/95 bg-white/75 p-5 shadow-[0_10px_26px_-16px_rgba(88,60,128,0.16)]">
+      <section className="shrink-0 space-y-3 rounded-3xl border border-white/95 bg-white/75 p-5 shadow-[0_10px_26px_-16px_rgba(88,60,128,0.16)]">
         <div className="flex items-center gap-2">
           <GraduationCap className="h-4 w-4 text-[#8b6fd9]" />
           <h3 className="text-[11px] font-semibold tracking-[0.16em] text-[#8b6fd9] uppercase">
@@ -110,7 +110,7 @@ export function AboutApp({ onOpenApp }: AboutAppProps) {
       </section>
 
       {/* Current Interests */}
-      <section className="space-y-3 rounded-3xl border border-white/95 bg-white/75 p-5 shadow-[0_10px_26px_-16px_rgba(88,60,128,0.16)]">
+      <section className="shrink-0 space-y-3 rounded-3xl border border-white/95 bg-white/75 p-5 shadow-[0_10px_26px_-16px_rgba(88,60,128,0.16)]">
         <div className="flex items-center gap-2">
           <Sparkles className="h-4 w-4 text-[#d886a9]" />
           <h3 className="text-[11px] font-semibold tracking-[0.16em] text-[#b46489] uppercase">
@@ -136,7 +136,7 @@ export function AboutApp({ onOpenApp }: AboutAppProps) {
       </section>
 
       {/* Actions */}
-      <div className="flex flex-wrap items-center gap-3 pb-1">
+      <div className="flex shrink-0 flex-wrap items-center gap-3 pb-1">
         <button
           type="button"
           onClick={() => onOpenApp("resume")}
